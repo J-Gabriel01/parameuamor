@@ -1,0 +1,82 @@
+/* Página inteira */
+
+body {
+  background-color: black;
+  margin: 0;
+  padding: 50px 0 0 60px; /* Dá uma margem elegante do topo e da esquerda */
+  min-height: 100vh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Joga tudo para o topo */
+  align-items: flex-start;     /* Joga tudo para a esquerda */
+  gap: 45px;
+}
+
+#terminal {
+  font-family: 'Fira Code', monospace;
+  color: #ff69b4;
+  text-shadow: 0 0 8px rgba(255, 20, 147, 0.8);
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: left;
+  min-width: 340px;
+}
+
+.linha-data {
+  color: #ff1493;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.linha-destaque {
+  color: #ff69b4;
+  text-shadow: 0 0 12px #ff1493;
+  margin-top: 8px;
+}
+
+.cursor::after {
+  content: "█";
+  color: #ff1493;
+  margin-left: 4px;
+  animation: piscar 0.7s infinite;
+}
+
+@keyframes piscar {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+button {
+  position: relative;
+  background-color: rgb(255, 0, 174);
+  border-radius: 1000px;
+  width: 290px;          /* Aumentado de 250px */
+  height: 92px;          /* Aumentado de 80px */
+  font-size: 40px;       /* Aumentado de 35px */
+  margin-left: 16px;     /* Compensa o outline para alinhar com o texto acima */
+  color: white;
+  box-shadow: 
+  0px 0px 0px #ff1493,
+  0px 0px 10px #ff1493,
+  0px 0px 15px #ff1493;
+  font-family: 'Quicksand';
+  background: linear-gradient(45deg, #ff1493, hsl(316, 100%, 73%));
+  outline: 5px solid #f4359b; 
+  outline-offset: 11px;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+button.mostrar {
+  visibility: visible;
+  animation: aparecer 0.3s ease forwards;
+}
+
+@keyframes aparecer {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}

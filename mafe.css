@@ -1,0 +1,486 @@
+body {
+  background-color: black;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.botao-play {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 170px;
+  height: 150px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff1493, hsl(316, 100%, 73%));
+  box-shadow:
+    0px 0px 0px #ff1493,
+    0px 0px 10px #ff1493,
+    0px 0px 15px #ff1493;
+  outline: 5px solid #f4359b;
+  outline-offset: 11px;
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  animation: aparecer 0.3s ease forwards 3s;
+}
+
+.botao-play.sumir {
+  animation: none;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+.botao-play svg {
+  width: 100px;
+  height: 100px;
+  margin-left: 4px;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
+}
+
+.botao-play:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0px 0px 15px #ff1493,
+    0px 0px 30px #ff1493;
+  outline-offset: 14px;
+}
+
+.botao-play:active {
+  transform: scale(0.95);
+  outline-offset: 8px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.video-fundo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.video-fundo.ativo {
+  opacity: 1;
+}
+
+.imagem-fundo {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  background-image: url("fundo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.85);
+  opacity: 0;
+  transition: opacity 2.2s ease-in-out;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.imagem-fundo.ativo {
+  opacity: 1;
+}
+
+.mensagem-final {
+  position: fixed;
+  top: clamp(28px, 6vh, 64px);
+  left: 50%;
+  transform: translate(-50%, 10px);
+  z-index: 3;
+  width: min(92vw, 1100px);
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ff85c8;
+  text-shadow:
+    0 0 8px rgba(255, 20, 147, 0.8),
+    0 0 20px rgba(255, 20, 147, 0.65),
+    0 0 38px rgba(244, 53, 155, 0.45);
+  opacity: 0;
+  transition: opacity 2.4s ease-in-out, transform 2.4s ease-in-out;
+  pointer-events: none;
+}
+
+.mensagem-final.visivel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Gatilhos flutuantes: Carta (esquerda) e Retrato (direita) */
+.letter-trigger,
+.gallery-trigger {
+  position: fixed;
+  bottom: 450px;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  border: none;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 1.2s ease, transform 1.2s ease, visibility 1.2s ease, filter 0.3s ease;
+}
+
+.letter-trigger {
+  left: 28px;
+}
+
+.gallery-trigger {
+  left: 28px;
+  bottom: 300px;
+}
+
+.letter-trigger.visivel,
+.gallery-trigger.visivel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  animation: flutuarCarta 3.2s ease-in-out 1.2s infinite;
+}
+
+.letter-img,
+.gallery-img {
+  display: block;
+  width: 86px;
+  height: auto;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 20, 147, 0.55))
+    drop-shadow(0 0 18px rgba(244, 53, 155, 0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.gallery-img {
+  width: 96px;
+}
+
+.letter-trigger.visivel:hover,
+.gallery-trigger.visivel:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+
+.letter-trigger.visivel:hover .letter-img,
+.gallery-trigger.visivel:hover .gallery-img {
+  filter:
+    drop-shadow(0 0 14px rgba(255, 20, 147, 0.85))
+    drop-shadow(0 0 28px rgba(244, 53, 155, 0.6));
+}
+
+.letter-trigger.visivel:active,
+.gallery-trigger.visivel:active {
+  transform: scale(0.95);
+}
+
+@keyframes flutuarCarta {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Fundo escurecido dos modais */
+.letter-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.letter-backdrop[hidden] {
+  display: none;
+}
+
+.letter-backdrop.is-open {
+  opacity: 1;
+}
+
+/* Caixa rosa com gradient linear e shadow box (Carta e Galeria) */
+.letter-card {
+  position: relative;
+  width: min(92vw, 960px);
+  height: min(88vh, 840px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: linear-gradient(45deg, #ff1493, #d62d85, hsl(316, 100%, 73%));
+  box-shadow:
+    0px 0px 12px #ff1493,
+    0px 0px 28px #ff1493,
+    0px 0px 48px rgba(244, 53, 155, 0.75);
+  outline: 5px solid #f4359b;
+  outline-offset: 8px;
+  transform: scale(0.94);
+  transition: transform 0.35s ease;
+  overflow: hidden;
+}
+
+.letter-backdrop.is-open .letter-card {
+  transform: scale(1);
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px 12px 28px;
+  flex-shrink: 0;
+}
+
+.letter-tag {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+}
+
+.letter-close {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(45deg, #ff1493, hsl(316, 100%, 73%));
+  box-shadow:
+    0px 0px 8px #ff1493,
+    0px 0px 16px rgba(255, 20, 147, 0.7);
+  outline: 3px solid #f4359b;
+  outline-offset: 4px;
+  transition: all 0.25s ease;
+}
+
+.letter-close:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0px 0px 14px #ff1493,
+    0px 0px 26px #ff1493;
+  outline-offset: 6px;
+}
+
+.letter-close:active {
+  transform: scale(0.95);
+  outline-offset: 2px;
+}
+
+/* Texto da carta */
+.letter-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 34px 34px;
+  color: #ffffff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.72;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
+}
+
+.letter-body p {
+  margin: 0 0 1.2em;
+}
+
+.letter-body .letter-final {
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Grade de fotos da galeria */
+.gallery-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 12px 26px 28px;
+}
+
+.gallery-item {
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.22);
+  aspect-ratio: 16 / 10;
+  cursor: zoom-in;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.04);
+  border-color: #ffffff;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Zoom / Lightbox */
+.zoom-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+  background-color: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.zoom-backdrop[hidden] {
+  display: none;
+}
+
+.zoom-backdrop.is-open {
+  opacity: 1;
+}
+
+.zoom-image {
+  max-width: 92vw;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow:
+    0 0 24px rgba(255, 20, 147, 0.65),
+    0 12px 48px rgba(0, 0, 0, 0.7);
+  border: 3px solid #f4359b;
+  transform: scale(0.92);
+  transition: transform 0.25s ease;
+}
+
+.zoom-backdrop.is-open .zoom-image {
+  transform: scale(1);
+}
+
+.zoom-close {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 65;
+}
+
+/* Scrollbar personalizada */
+.letter-body::-webkit-scrollbar,
+.gallery-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.letter-body::-webkit-scrollbar-track,
+.gallery-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.letter-body::-webkit-scrollbar-thumb,
+.gallery-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  .letter-trigger {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .gallery-trigger {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .letter-img {
+    width: 68px;
+  }
+
+  .gallery-img {
+    width: 78px;
+  }
+
+  .letter-card {
+    width: 94vw;
+    height: 90vh;
+    outline-width: 3px;
+    outline-offset: 5px;
+  }
+
+  .letter-header {
+    padding: 14px 16px 10px 20px;
+  }
+
+  .letter-body {
+    padding: 10px 20px 26px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 10px 16px 22px;
+  }
+}

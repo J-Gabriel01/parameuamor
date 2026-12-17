@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para o meu amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mafe.css">
+</head>
+
+<body>
+  <button class="botao-play" id="botaoPlay" aria-label="Iniciar">
+    <svg viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z" fill="white"/>
+    </svg>
+  </button>
+
+  <video id="video1" class="video-fundo" src="video1.mp4" muted playsinline preload="auto"></video>
+  <video id="video2" class="video-fundo" src="video2.mp4" muted playsinline preload="auto"></video>
+
+  <audio id="musica" src="tvgirl.mp3" loop preload="auto"></audio>
+
+  <div id="imagemFinal" class="imagem-fundo"></div>
+  <p id="mensagemFinal" class="mensagem-final">EU AMO VOCÊ, MEU AMOR</p>
+
+  <!-- Gatilho da Carta (Esquerda) -->
+  <button
+    type="button"
+    id="openLetterBtn"
+    class="letter-trigger"
+    aria-label="Abrir carta"
+  >
+    <img src="carta.png" alt="Carta em pixel art com coração" class="letter-img" />
+  </button>
+
+  <!-- Gatilho do Retrato / Galeria (Direita) -->
+  <button
+    type="button"
+    id="openGalleryBtn"
+    class="gallery-trigger"
+    aria-label="Abrir nossas fotos"
+  >
+    <img src="retrato.png" alt="Retrato em pixel art com coração" class="gallery-img" />
+  </button>
+
+  <!-- Modal da Carta -->
+  <div
+    id="letterBackdrop"
+    class="letter-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letterTitle"
+    hidden
+  >
+    <div class="letter-card">
+      <div class="letter-header">
+        <span id="letterTitle" class="letter-tag">Para você</span>
+        <button
+          type="button"
+          id="closeLetterBtn"
+          class="letter-close"
+          aria-label="Fechar carta"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          Em uma tarde qualquer do dia 28/12/2025, eu estava jogando Breaking Point
+          normalmente no Roblox quando de repente... PUFT! Te matei com a minha
+          arma naquele modo de jogo, sem nenhum motivo aparente. Você se sentiu
+          injustiçada com a minha atitude e reclamou comigo no chat. Eu, pra tentar
+          amenizar a situação, te doei os itens mais raros do game pra ver se você
+          ficava feliz, e realmente ficou. Conversamos, fizemos nossa amizade e
+          foi assim que começou nossa história. Te ofereci meu Discord para
+          conversarmos em um local melhor (melhor escolha que fiz, porque depois o
+          Roblox nos separou pelo chat), comentamos de muitos assuntos e ali eu já
+          comecei a perceber que você não era qualquer pessoa. Nos primeiros meses
+          de 2026, ficamos um bom tempo sem se falar, mas ainda assim mandávamos
+          mensagens ocasionalmente um para o outro pois havia um vínculo de
+          reciprocidade e preocupação ali. Quando chegou dia 17/04 deste ano, você
+          tinha me enviado uma mensagem, e foi a partir daí que se grudamos e não
+          deixamos de se falar por um dia. Cada palavra, cada assunto, cada vídeo
+          no TikTok, cada jogo no Roblox, cada segundo ao seu lado silenciou meus
+          problemas e me curou gradualmente, e conforme os dias iam passando, eu
+          ficava mais encantado e mais apaixonado pela sua pessoa. Homem apaixonado
+          não consegue esconder sua paixão, e eu certamente fui só mais um caso
+          que você já havia notado antes. Minha paixão por você é enorme, mas
+          minha vergonha de me declarar e não ser correspondido era maior. Mas você
+          também demonstrava sinais, e eu desconfiava também. Esperei alguns meses
+          pra ver se a dinâmica permanecia e vi que permaneceu, e quando você
+          mandou alguns recados lindos com uma camada de interpretação romântica,
+          eu tive a coragem de perguntar e você sentia o mesmo. Fiz meu pedido de
+          namoro, você aceitou e até hoje vivemos um relacionamento incrível um ao
+          lado do outro.
+        </p>
+
+        <p>
+          Antes de eu conhecer você, eu tinha vontade de cometer suicídio, eu
+          tentava justificar minha morte e turbilhões de problemas ficavam tirando
+          férias na minha cabeça. Mas quando você chegou, tudo isso desapareceu num
+          piscar de olhos, e você me salvou sem notar. As horas ficaram muito mais
+          simples e bonitas de se viver, sua presença removia todo o peso dos dias
+          difíceis que eu passava, e agora com você eu vejo um sentido para viver
+          e seguir em frente. Você fez do comum o meu lugar favorito, se tornou meu
+          porto-seguro, minha pessoa predileta, e o amor da minha vida. Você não é
+          perfeita, e é justamente isso que te faz ser perfeita. Eu escolhi amar
+          uma pessoa real, que cometeu erros e aprendeu com eles, além disso,
+          pensa por conta própria. E a melhor parte é que você também escolheu me
+          amar. Você sempre esteve presente independente das circunstâncias e eu sou
+          profundamente grato por isso.
+        </p>
+
+        <p>
+          Nada no universo consegue descrever ou explicar o quanto te amo. Eu faria
+          mil tatuagens comunicando o quanto eu te amo, eu estamparia em um painel
+          publicitário gigante o quanto eu te amo. Eu amo você, amo sua
+          companhia, amo cada palavra que você escreve, amo quando você se importa
+          comigo, amo seu jeito de pensar, eu amo sua alma. Eu amo você 100%. Eu
+          nunca amei tanto alguém como eu te amo. Você é tão importante pra mim
+          como é a água pra vida. Você é a luz no meio da escuridão, a paz no meio
+          do caos, o calor no meio do frio. Você é o remédio no meio da doença.
+        </p>
+
+        <p class="letter-final">
+          EU AMO MUITO VOCÊ, MEU AMOR. VOCÊ É A MELHOR COISA QUE ACONTECEU NA
+          MINHA VIDA. EU QUERO CASAR E CONSTRUIR MINHA FAMÍLIA COM VOCÊ!!! 💗🌹
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal da Galeria de Fotos -->
+  <div
+    id="galleryBackdrop"
+    class="letter-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="galleryTitle"
+    hidden
+  >
+    <div class="letter-card gallery-card">
+      <div class="letter-header">
+        <span id="galleryTitle" class="letter-tag">Nossos momentos</span>
+        <button
+          type="button"
+          id="closeGalleryBtn"
+          class="letter-close"
+          aria-label="Fechar galeria"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 1">
+          <img src="foto1.jpeg" alt="Nossa foto 1" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 2">
+          <img src="foto2.jpeg" alt="Nossa foto 2" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 3">
+          <img src="foto3.jpeg" alt="Nossa foto 3" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 4">
+          <img src="foto4.jpeg" alt="Nossa foto 4" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 5">
+          <img src="foto5.jpeg" alt="Nossa foto 5" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 6">
+          <img src="foto6.jpeg" alt="Nossa foto 6" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 7">
+          <img src="foto7.jpeg" alt="Nossa foto 7" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 8">
+          <img src="foto8.jpeg" alt="Nossa foto 8" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 9">
+          <img src="foto9.jpeg" alt="Nossa foto 9" loading="lazy" />
+        </button>
+        <!-- Se tiver as fotos 10 e 11 na pasta, basta descomentar abaixo:
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 10">
+          <img src="foto10.jpeg" alt="Nossa foto 10" loading="lazy" />
+        </button>
+        <button type="button" class="gallery-item" aria-label="Ampliar foto 11">
+          <img src="foto11.jpeg" alt="Nossa foto 11" loading="lazy" />
+        </button>
+        -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoom / Lightbox da Foto -->
+  <div id="zoomBackdrop" class="zoom-backdrop" hidden>
+    <button
+      type="button"
+      id="closeZoomBtn"
+      class="letter-close zoom-close"
+      aria-label="Fechar zoom"
+    >
+      &times;
+    </button>
+    <img id="zoomImage" class="zoom-image" src="" alt="Foto ampliada" />
+  </div>
+
+  <script src="mafe.js"></script>
+</body>
+
+</html>

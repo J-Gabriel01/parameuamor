@@ -4,6 +4,7 @@ const video2 = document.getElementById('video2');
 const imagemFinal = document.getElementById('imagemFinal');
 const mensagemFinal = document.getElementById('mensagemFinal');
 const musica = document.getElementById('musica');
+const dedicatedAudio = document.getElementById('dedicatedAudio');
 
 const openLetterBtn = document.getElementById('openLetterBtn');
 const closeLetterBtn = document.getElementById('closeLetterBtn');
@@ -15,9 +16,17 @@ const closeGalleryBtn = document.getElementById('closeGalleryBtn');
 const galleryBackdrop = document.getElementById('galleryBackdrop');
 const galleryGrid = document.getElementById('galleryGrid');
 
+const openMusicBtn = document.getElementById('openMusicBtn');
+const closeMusicBtn = document.getElementById('closeMusicBtn');
+const musicBackdrop = document.getElementById('musicBackdrop');
+const musicBody = document.getElementById('musicBody');
+const musicPlayButtons = document.querySelectorAll('.music-play-btn');
+
 const zoomBackdrop = document.getElementById('zoomBackdrop');
 const zoomImage = document.getElementById('zoomImage');
 const closeZoomBtn = document.getElementById('closeZoomBtn');
+
+let currentMusicBtn = null;
 
 video1.addEventListener('ended', () => {
   video1.classList.remove('ativo');
@@ -37,6 +46,7 @@ video2.addEventListener('ended', () => {
   setTimeout(() => {
     openLetterBtn.classList.add('visivel');
     openGalleryBtn.classList.add('visivel');
+    openMusicBtn.classList.add('visivel');
   }, 2400);
 });
 
@@ -112,6 +122,82 @@ galleryBackdrop.addEventListener('click', (event) => {
   }
 });
 
+/* Músicas Dedicadas */
+function openMusic() {
+  musicBackdrop.hidden = false;
+  requestAnimationFrame(() => {
+    musicBackdrop.classList.add('is-open');
+  });
+  if (musicBody) {
+    musicBody.scrollTop = 0;
+  }
+  closeMusicBtn.focus();
+}
+
+function closeMusic() {
+  musicBackdrop.classList.remove('is-open');
+  setTimeout(() => {
+    if (!musicBackdrop.classList.contains('is-open')) {
+      musicBackdrop.hidden = true;
+      openMusicBtn.focus();
+    }
+  }, 280);
+}
+
+openMusicBtn.addEventListener('click', openMusic);
+closeMusicBtn.addEventListener('click', closeMusic);
+
+musicBackdrop.addEventListener('click', (event) => {
+  if (event.target === musicBackdrop) {
+    closeMusic();
+  }
+});
+
+function clearPlayingState() {
+  musicPlayButtons.forEach((btn) => {
+    btn.classList.remove('tocando');
+    const item = btn.closest('.music-item');
+    if (item) item.classList.remove('tocando');
+  });
+}
+
+musicPlayButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const src = btn.dataset.src;
+
+    // Se clicar na música que já está tocando, pausa
+    if (currentMusicBtn === btn && !dedicatedAudio.paused) {
+      dedicatedAudio.pause();
+      clearPlayingState();
+      return;
+    }
+
+    // Para a música de fundo (TV Girl) antes de tocar a escolhida
+    if (!musica.paused) {
+      musica.pause();
+    }
+
+    // Se for outra música, troca o arquivo e volta pro início
+    if (currentMusicBtn !== btn) {
+      dedicatedAudio.src = src;
+      dedicatedAudio.currentTime = 0;
+      currentMusicBtn = btn;
+    }
+
+    clearPlayingState();
+    btn.classList.add('tocando');
+    const item = btn.closest('.music-item');
+    if (item) item.classList.add('tocando');
+
+    dedicatedAudio.play();
+  });
+});
+
+dedicatedAudio.addEventListener('ended', () => {
+  clearPlayingState();
+  currentMusicBtn = null;
+});
+
 /* Zoom nas Fotos */
 function openZoom(src, alt) {
   zoomImage.src = src;
@@ -158,6 +244,8 @@ document.addEventListener('keydown', (event) => {
     closeZoom();
   } else if (!galleryBackdrop.hidden) {
     closeGallery();
+  } else if (!musicBackdrop.hidden) {
+    closeMusic();
   } else if (!letterBackdrop.hidden) {
     closeLetter();
   }

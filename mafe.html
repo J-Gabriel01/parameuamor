@@ -22,11 +22,12 @@
   <video id="video2" class="video-fundo" src="video2.mp4" muted playsinline preload="auto"></video>
 
   <audio id="musica" src="tvgirl.mp3" loop preload="auto"></audio>
+  <audio id="dedicatedAudio" preload="none"></audio>
 
   <div id="imagemFinal" class="imagem-fundo"></div>
   <p id="mensagemFinal" class="mensagem-final">EU AMO VOCÊ, MEU AMOR</p>
 
-  <!-- Gatilho da Carta (Esquerda) -->
+  <!-- Gatilho da Carta -->
   <button
     type="button"
     id="openLetterBtn"
@@ -36,7 +37,7 @@
     <img src="carta.png" alt="Carta em pixel art com coração" class="letter-img" />
   </button>
 
-  <!-- Gatilho do Retrato / Galeria (Direita) -->
+  <!-- Gatilho do Retrato / Galeria -->
   <button
     type="button"
     id="openGalleryBtn"
@@ -44,6 +45,16 @@
     aria-label="Abrir nossas fotos"
   >
     <img src="retrato.png" alt="Retrato em pixel art com coração" class="gallery-img" />
+  </button>
+
+  <!-- Gatilho do Disco / Músicas -->
+  <button
+    type="button"
+    id="openMusicBtn"
+    class="music-trigger"
+    aria-label="Abrir músicas dedicadas"
+  >
+    <img src="disco.png" alt="Disco em pixel art rosa" class="music-img" />
   </button>
 
   <!-- Modal da Carta -->
@@ -196,6 +207,123 @@
     </div>
   </div>
 
+  <!-- Modal das Músicas Dedicadas -->
+  <div
+    id="musicBackdrop"
+    class="letter-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="musicTitle"
+    hidden
+  >
+    <div class="letter-card music-card">
+      <div class="letter-header">
+        <span id="musicTitle" class="letter-tag">Músicas que te dedico</span>
+        <button
+          type="button"
+          id="closeMusicBtn"
+          class="letter-close"
+          aria-label="Fechar músicas"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="music-body" id="musicBody">
+        <ul class="music-list">
+          <li class="music-item">
+            <span class="music-name">Aliança Tribalistas</span>
+            <button
+              type="button"
+              class="music-play-btn"
+              data-src="tribalistas.mp3"
+              aria-label="Tocar Aliança Tribalistas"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="white" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="white" />
+              </svg>
+            </button>
+          </li>
+
+          <li class="music-item">
+            <span class="music-name">Coração Radiante</span>
+            <button
+              type="button"
+              class="music-play-btn"
+              data-src="radiante.mp3"
+              aria-label="Tocar Coração Radiante"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="white" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="white" />
+              </svg>
+            </button>
+          </li>
+
+          <li class="music-item">
+            <span class="music-name">I wanna be yours</span>
+            <button
+              type="button"
+              class="music-play-btn"
+              data-src="Wanna.mp3"
+              aria-label="Tocar I wanna be yours"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="white" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="white" />
+              </svg>
+            </button>
+          </li>
+
+          <li class="music-item">
+            <span class="music-name">Love me not</span>
+            <button
+              type="button"
+              class="music-play-btn"
+              data-src="Love.mp3"
+              aria-label="Tocar Love me not"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="white" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="white" />
+              </svg>
+            </button>
+          </li>
+
+          <li class="music-item">
+            <span class="music-name">Be my baby</span>
+            <button
+              type="button"
+              class="music-play-btn"
+              data-src="Baby.mp3"
+              aria-label="Tocar Be my baby"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" fill="white" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="white" />
+              </svg>
+            </button>
+          </li>
+        </ul>
+
+        <p class="music-footer">
+          Todas as músicas que envolvem amor me lembram você, mas essas são minhas favoritas
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- Zoom / Lightbox da Foto -->
   <div id="zoomBackdrop" class="zoom-backdrop" hidden>
     <button
@@ -208,6 +336,8 @@
     </button>
     <img id="zoomImage" class="zoom-image" src="" alt="Foto ampliada" />
   </div>
+
+  
 
   <script src="mafe.js"></script>
 </body>

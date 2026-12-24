@@ -37,6 +37,16 @@
     <img src="carta.png" alt="Carta em pixel art com coração" class="letter-img" />
   </button>
 
+  <!-- Gatilho dos Poemas (ao lado da carta) -->
+  <button
+    type="button"
+    id="openPoemsBtn"
+    class="poems-trigger"
+    aria-label="Abrir poemas"
+  >
+    <img src="papel.png" alt="Papel e caneta em pixel art" class="poems-img" />
+  </button>
+
   <!-- Gatilho do Retrato / Galeria -->
   <button
     type="button"
@@ -142,6 +152,47 @@
           MINHA VIDA. EU QUERO CASAR E CONSTRUIR MINHA FAMÍLIA COM VOCÊ!!! 💗🌹
         </p>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal dos Poemas -->
+  <div
+    id="poemsBackdrop"
+    class="letter-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="poemsModalTitle"
+    hidden
+  >
+    <div class="letter-card poems-card">
+      <div class="letter-header">
+        <div class="poems-header-left">
+          <button
+            type="button"
+            id="backToPoemsBtn"
+            class="poems-back-btn"
+            aria-label="Voltar para a lista de poemas"
+            hidden
+          >
+            &larr; Voltar
+          </button>
+          <span id="poemsModalTitle" class="letter-tag">Poemas para você</span>
+        </div>
+        <button
+          type="button"
+          id="closePoemsBtn"
+          class="letter-close"
+          aria-label="Fechar poemas"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Lista de subcaixas com os títulos -->
+      <div class="poems-grid" id="poemsGrid"></div>
+
+      <!-- Visualização do poema selecionado -->
+      <div class="letter-body poem-reader" id="poemReader" hidden></div>
     </div>
   </div>
 
@@ -336,8 +387,6 @@
     </button>
     <img id="zoomImage" class="zoom-image" src="" alt="Foto ampliada" />
   </div>
-
-  
 
   <script src="mafe.js"></script>
 </body>

@@ -27,45 +27,64 @@
   <div id="imagemFinal" class="imagem-fundo"></div>
   <p id="mensagemFinal" class="mensagem-final">EU AMO VOCÊ, MEU AMOR</p>
 
-  <!-- Gatilho da Carta -->
-  <button
-    type="button"
-    id="openLetterBtn"
-    class="letter-trigger"
-    aria-label="Abrir carta"
-  >
-    <img src="carta.png" alt="Carta em pixel art com coração" class="letter-img" />
-  </button>
+  <!-- Prateleira central com os ícones pixelados organizados -->
+  <div id="shelfContainer" class="shelf-container" aria-label="Prateleira de lembranças">
+    <img src="prateleira.png" alt="Prateleira de madeira em pixel art" class="shelf-bg" />
 
-  <!-- Gatilho dos Poemas (ao lado da carta) -->
-  <button
-    type="button"
-    id="openPoemsBtn"
-    class="poems-trigger"
-    aria-label="Abrir poemas"
-  >
-    <img src="papel.png" alt="Papel e caneta em pixel art" class="poems-img" />
-  </button>
+    <!-- Andar 1 (topo): Carta e Poemas -->
+    <div class="shelf-row shelf-row-1">
+      <button
+        type="button"
+        id="openLetterBtn"
+        class="shelf-item letter-trigger"
+        aria-label="Abrir carta"
+      >
+        <img src="carta.png" alt="Carta em pixel art com coração" class="letter-img" />
+      </button>
 
-  <!-- Gatilho do Retrato / Galeria -->
-  <button
-    type="button"
-    id="openGalleryBtn"
-    class="gallery-trigger"
-    aria-label="Abrir nossas fotos"
-  >
-    <img src="retrato.png" alt="Retrato em pixel art com coração" class="gallery-img" />
-  </button>
+      <button
+        type="button"
+        id="openPoemsBtn"
+        class="shelf-item poems-trigger"
+        aria-label="Abrir poemas"
+      >
+        <img src="papel.png" alt="Papel e caneta em pixel art" class="poems-img" />
+      </button>
+    </div>
 
-  <!-- Gatilho do Disco / Músicas -->
-  <button
-    type="button"
-    id="openMusicBtn"
-    class="music-trigger"
-    aria-label="Abrir músicas dedicadas"
-  >
-    <img src="disco.png" alt="Disco em pixel art rosa" class="music-img" />
-  </button>
+    <!-- Andar 2: Retrato e Relógio -->
+    <div class="shelf-row shelf-row-2">
+      <button
+        type="button"
+        id="openGalleryBtn"
+        class="shelf-item gallery-trigger"
+        aria-label="Abrir nossas fotos"
+      >
+        <img src="retrato.png" alt="Retrato em pixel art com coração" class="gallery-img" />
+      </button>
+
+      <button
+        type="button"
+        id="openClockBtn"
+        class="shelf-item clock-trigger"
+        aria-label="Abrir contador de tempo juntos"
+      >
+        <img src="relogio.png" alt="Relógio em pixel art rosa" class="clock-img" />
+      </button>
+    </div>
+
+    <!-- Andar 3: Disco (centralizado) -->
+    <div class="shelf-row shelf-row-3">
+      <button
+        type="button"
+        id="openMusicBtn"
+        class="shelf-item music-trigger"
+        aria-label="Abrir músicas dedicadas"
+      >
+        <img src="disco.png" alt="Disco em pixel art rosa" class="music-img" />
+      </button>
+    </div>
+  </div>
 
   <!-- Modal da Carta -->
   <div
@@ -254,6 +273,35 @@
           <img src="foto11.jpeg" alt="Nossa foto 11" loading="lazy" />
         </button>
         -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal do Relógio / Contador -->
+  <div
+    id="clockBackdrop"
+    class="letter-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clockTitle"
+    hidden
+  >
+    <div class="letter-card clock-card">
+      <div class="letter-header">
+        <span id="clockTitle" class="letter-tag">Desde 28/12/2025</span>
+        <button
+          type="button"
+          id="closeClockBtn"
+          class="letter-close"
+          aria-label="Fechar relógio"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="clock-body">
+        <div id="contadorDias" class="clock-days">0 dias</div>
+        <div id="contadorHoras" class="clock-time">00h 00m 00s</div>
       </div>
     </div>
   </div>

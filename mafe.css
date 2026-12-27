@@ -138,99 +138,72 @@ body {
   transform: translate(-50%, 0);
 }
 
-/* Gatilhos flutuantes: Carta, Poemas, Retrato e Disco */
-.letter-trigger,
-.poems-trigger,
-.gallery-trigger,
-.music-trigger {
+/* Prateleira central abaixo da mensagem final */
+.shelf-container {
   position: fixed;
-  bottom: 450px;
+  top: clamp(130px, 21vh, 210px);
+  left: 50%;
+  transform: translate(-50%, 14px);
   z-index: 15;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8px;
-  border: none;
-  border-radius: 18px;
-  background: transparent;
-  cursor: pointer;
+  width: min(86vw, 430px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(14px);
-  transition: opacity 1.2s ease, transform 1.2s ease, visibility 1.2s ease, filter 0.3s ease;
+  transition: opacity 1.2s ease, transform 1.2s ease, visibility 1.2s ease;
 }
 
-.letter-trigger {
-  left: 28px;
-}
-
-.poems-trigger {
-  left: 142px;
-  bottom: 450px;
-}
-
-.gallery-trigger {
-  left: 28px;
-  bottom: 300px;
-}
-
-.music-trigger {
-  left: 28px;
-  bottom: 150px;
-}
-
-.letter-trigger.visivel,
-.poems-trigger.visivel,
-.gallery-trigger.visivel,
-.music-trigger.visivel {
+.shelf-container.visivel {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
-  animation: flutuarCarta 3.2s ease-in-out 1.2s infinite;
+  transform: translate(-50%, 0);
 }
 
-.letter-img,
-.poems-img,
-.gallery-img,
-.music-img {
+.shelf-bg {
   display: block;
-  width: 86px;
+  width: 100%;
   height: auto;
   image-rendering: pixelated;
-  filter:
-    drop-shadow(0 0 8px rgba(255, 20, 147, 0.55))
-    drop-shadow(0 0 18px rgba(244, 53, 155, 0.35));
-  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  user-select: none;
 }
 
-.gallery-img,
-.music-img {
-  width: 96px;
+/* Cada andar apoiado sobre a tábua correspondente da prateleira */
+.shelf-row {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  gap: 12px;
 }
 
-.letter-trigger.visivel:hover,
-.poems-trigger.visivel:hover,
-.gallery-trigger.visivel:hover,
-.music-trigger.visivel:hover {
-  transform: translateY(-4px) scale(1.08);
+.shelf-row-1 {
+  bottom: 70%;
 }
 
-.letter-trigger.visivel:hover .letter-img,
-.poems-trigger.visivel:hover .poems-img,
-.gallery-trigger.visivel:hover .gallery-img,
-.music-trigger.visivel:hover .music-img {
-  filter:
-    drop-shadow(0 0 14px rgba(255, 20, 147, 0.85))
-    drop-shadow(0 0 28px rgba(244, 53, 155, 0.6));
+.shelf-row-2 {
+  bottom: 49%;
 }
 
-.letter-trigger.visivel:active,
-.poems-trigger.visivel:active,
-.gallery-trigger.visivel:active,
-.music-trigger.visivel:active {
-  transform: scale(0.95);
+.shelf-row-3 {
+  bottom: 28%;
+  justify-content: center;
+}
+
+.shelf-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  animation: flutuarCarta 3.2s ease-in-out infinite;
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 @keyframes flutuarCarta {
@@ -241,6 +214,35 @@ body {
   50% {
     transform: translateY(-6px);
   }
+}
+
+.letter-img,
+.poems-img,
+.gallery-img,
+.clock-img,
+.music-img {
+  display: block;
+  width: clamp(54px, 16vw, 76px);
+  height: auto;
+  image-rendering: pixelated;
+  filter:
+    drop-shadow(0 0 8px rgba(255, 20, 147, 0.55))
+    drop-shadow(0 0 18px rgba(244, 53, 155, 0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.shelf-item:hover {
+  transform: translateY(-4px) scale(1.1);
+}
+
+.shelf-item:hover img {
+  filter:
+    drop-shadow(0 0 14px rgba(255, 20, 147, 0.9))
+    drop-shadow(0 0 28px rgba(244, 53, 155, 0.65));
+}
+
+.shelf-item:active {
+  transform: scale(0.95);
 }
 
 /* Fundo escurecido dos modais */
@@ -265,7 +267,7 @@ body {
   opacity: 1;
 }
 
-/* Caixa rosa com gradient linear e shadow box (Carta, Poemas, Galeria e Músicas) */
+/* Caixa rosa com gradient linear e shadow box (Carta, Poemas, Galeria, Relógio e Músicas) */
 .letter-card {
   position: relative;
   width: min(92vw, 960px);
@@ -368,7 +370,7 @@ body {
   letter-spacing: 0.05em;
 }
 
-/* Modal de Poemas: cabeçalho com botão Voltar + subcaixas compactas */
+/* Modal de Poemas */
 .poems-header-left {
   display: flex;
   align-items: center;
@@ -458,6 +460,43 @@ body {
 
 .poem-reader {
   white-space: pre-line;
+}
+
+/* Modal do Relógio / Contador */
+.clock-card {
+  width: min(92vw, 560px);
+  height: auto;
+  max-height: 88vh;
+}
+
+.clock-body {
+  padding: 28px 30px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.clock-days {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 9vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  text-shadow:
+    0 2px 12px rgba(0, 0, 0, 0.3),
+    0 0 18px rgba(255, 255, 255, 0.35);
+}
+
+.clock-time {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.4rem, 4vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.28);
 }
 
 /* Grade de fotos da galeria */
@@ -696,35 +735,9 @@ body {
 }
 
 @media (max-width: 600px) {
-  .letter-trigger {
-    left: 3%;
-    bottom: 16px;
-  }
-
-  .poems-trigger {
-    left: 27%;
-    bottom: 16px;
-  }
-
-  .gallery-trigger {
-    left: 52%;
-    bottom: 16px;
-  }
-
-  .music-trigger {
-    left: auto;
-    right: 3%;
-    bottom: 16px;
-  }
-
-  .letter-img,
-  .poems-img {
-    width: 60px;
-  }
-
-  .gallery-img,
-  .music-img {
-    width: 66px;
+  .shelf-container {
+    top: clamp(120px, 22vh, 180px);
+    width: min(92vw, 340px);
   }
 
   .letter-card {
@@ -734,7 +747,8 @@ body {
     outline-offset: 5px;
   }
 
-  .music-card {
+  .music-card,
+  .clock-card {
     height: auto;
     max-height: 90vh;
   }

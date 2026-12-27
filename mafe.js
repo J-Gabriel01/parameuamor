@@ -3,6 +3,7 @@ const video1 = document.getElementById('video1');
 const video2 = document.getElementById('video2');
 const imagemFinal = document.getElementById('imagemFinal');
 const mensagemFinal = document.getElementById('mensagemFinal');
+const shelfContainer = document.getElementById('shelfContainer');
 const musica = document.getElementById('musica');
 const dedicatedAudio = document.getElementById('dedicatedAudio');
 
@@ -24,6 +25,12 @@ const closeGalleryBtn = document.getElementById('closeGalleryBtn');
 const galleryBackdrop = document.getElementById('galleryBackdrop');
 const galleryGrid = document.getElementById('galleryGrid');
 
+const openClockBtn = document.getElementById('openClockBtn');
+const closeClockBtn = document.getElementById('closeClockBtn');
+const clockBackdrop = document.getElementById('clockBackdrop');
+const contadorDias = document.getElementById('contadorDias');
+const contadorHoras = document.getElementById('contadorHoras');
+
 const openMusicBtn = document.getElementById('openMusicBtn');
 const closeMusicBtn = document.getElementById('closeMusicBtn');
 const musicBackdrop = document.getElementById('musicBackdrop');
@@ -35,6 +42,35 @@ const zoomImage = document.getElementById('zoomImage');
 const closeZoomBtn = document.getElementById('closeZoomBtn');
 
 let currentMusicBtn = null;
+
+/* Marco inicial: 28/12/2025 às 00:00:00 (mês em JS começa do 0, então dezembro = 11) */
+const dataInicio = new Date(2025, 11, 28, 0, 0, 0);
+
+function atualizarContador() {
+  const agora = new Date();
+  const diferenca = agora - dataInicio;
+
+  if (diferenca < 0) {
+    contadorDias.textContent = '0 dias';
+    contadorHoras.textContent = '00h 00m 00s';
+    return;
+  }
+
+  const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+  const segundos = Math.floor((diferenca / 1000) % 60);
+
+  const hh = String(horas).padStart(2, '0');
+  const mm = String(minutos).padStart(2, '0');
+  const ss = String(segundos).padStart(2, '0');
+
+  contadorDias.textContent = `${dias} ${dias === 1 ? 'dia' : 'dias'}`;
+  contadorHoras.textContent = `${hh}h ${mm}m ${ss}s`;
+}
+
+atualizarContador();
+setInterval(atualizarContador, 1000);
 
 /* Lista de poemas (para adicionar mais no futuro, basta incluir outro objeto aqui) */
 const poemsData = [
@@ -100,10 +136,7 @@ video2.addEventListener('ended', () => {
   }, 900);
 
   setTimeout(() => {
-    openLetterBtn.classList.add('visivel');
-    openPoemsBtn.classList.add('visivel');
-    openGalleryBtn.classList.add('visivel');
-    openMusicBtn.classList.add('visivel');
+    shelfContainer.classList.add('visivel');
   }, 2400);
 });
 
@@ -241,6 +274,35 @@ galleryBackdrop.addEventListener('click', (event) => {
   }
 });
 
+/* Relógio / Contador */
+function openClock() {
+  atualizarContador();
+  clockBackdrop.hidden = false;
+  requestAnimationFrame(() => {
+    clockBackdrop.classList.add('is-open');
+  });
+  closeClockBtn.focus();
+}
+
+function closeClock() {
+  clockBackdrop.classList.remove('is-open');
+  setTimeout(() => {
+    if (!clockBackdrop.classList.contains('is-open')) {
+      clockBackdrop.hidden = true;
+      openClockBtn.focus();
+    }
+  }, 280);
+}
+
+openClockBtn.addEventListener('click', openClock);
+closeClockBtn.addEventListener('click', closeClock);
+
+clockBackdrop.addEventListener('click', (event) => {
+  if (event.target === clockBackdrop) {
+    closeClock();
+  }
+});
+
 /* Músicas Dedicadas */
 function openMusic() {
   musicBackdrop.hidden = false;
@@ -284,19 +346,16 @@ musicPlayButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const src = btn.dataset.src;
 
-    // Se clicar na música que já está tocando, pausa
     if (currentMusicBtn === btn && !dedicatedAudio.paused) {
       dedicatedAudio.pause();
       clearPlayingState();
       return;
     }
 
-    // Para a música de fundo (TV Girl) antes de tocar a escolhida
     if (!musica.paused) {
       musica.pause();
     }
 
-    // Se for outra música, troca o arquivo e volta pro início
     if (currentMusicBtn !== btn) {
       dedicatedAudio.src = src;
       dedicatedAudio.currentTime = 0;
@@ -369,6 +428,8 @@ document.addEventListener('keydown', (event) => {
     }
   } else if (!galleryBackdrop.hidden) {
     closeGallery();
+  } else if (!clockBackdrop.hidden) {
+    closeClock();
   } else if (!musicBackdrop.hidden) {
     closeMusic();
   } else if (!letterBackdrop.hidden) {
